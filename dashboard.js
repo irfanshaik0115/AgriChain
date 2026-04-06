@@ -152,36 +152,29 @@ let allProducts = [...products]; // starts with static, replaced by API data
 // ── LOAD FROM BACKEND ──
 async function loadFromAPI() {
   try {
-    const health = await AgriAPI.checkHealth();
-    if (!health.contractAddress) return; // contract not deployed yet
-
+    // Load products
     const apiProducts = await AgriAPI.getProducts();
-    if (!apiProducts.length) return;
+    if (apiProducts && apiProducts.length) {
+      allProducts = apiProducts;
+      renderCards();
+    }
 
-    // Map blockchain product shape → dashboard card shape
-    allProducts = apiProducts.map(p => ({
-      id: p.productId,
-      name: p.productName,
-      price: `${parseFloat(p.basePrice).toFixed(2)} ETH`,
-      status: AgriAPI.roleName(p.currentState + 2).toLowerCase(), // rough role from state
-      origin: p.farmer,
-      batch: `#${p.productId}`,
-      weight: `${p.quantity} ${p.unit}`,
-      certified: p.stateName,
-      desc: `${p.category} product. Current state: ${p.stateName}. Farmer: ${p.farmer.slice(0,6)}…${p.farmer.slice(-4)}.`,
-      img: getProductImage(p.productName, p.category),
-    }));
+    // Load stats
+    const stats = await AgriAPI.getStats();
+    const statVals = document.querySelectorAll('.stat-val');
+    if (statVals[0]) statVals[0].textContent = stats.totalProducts;
+    if (statVals[1]) statVals[1].textContent = stats.verifiedProducts + '%';
+    if (statVals[2]) statVals[2].textContent = stats.totalTransfers;
+    if (statVals[3]) statVals[3].textContent = '$' + (stats.totalProducts * 24.5).toFixed(0) + 'K';
 
-    // Update stats from API
-    try {
-      const stats = await AgriAPI.getStats();
-      document.querySelector('.stat-card:nth-child(1) .stat-val').textContent = stats.totalProducts;
-      document.querySelector('.stat-card:nth-child(4) .stat-val').textContent = stats.totalTransactions + ' txns';
-    } catch {}
-
-    renderCards();
+    // Show logged-in user initials in avatar
+    const user = AgriAPI.getUser();
+    if (user) {
+      const av = document.querySelector('.avatar');
+      if (av) av.textContent = (user.firstName[0] + user.lastName[0]).toUpperCase();
+    }
   } catch (err) {
-    console.warn('[AgriChain] Backend not reachable, using static data:', err.message);
+    console.warn('[AgriChain] Using static data:', err.message);
   }
 }
 
@@ -266,7 +259,7 @@ function openModal(id) {
     <div class="modal-price">${p.price}</div>
     <div id="modalHistory" style="margin-bottom:20px;font-size:0.82rem;color:var(--muted)">Loading chain history…</div>
     <div class="modal-actions">
-      <button class="btn-primary">Full Trace Report</button>
+      <button class="btn-primary" onclick="window.location.href='product-detail.html?id=${p.id}'">Full Trace Report</button>
       <button class="btn-outline">Add to Order</button>
     </div>
   `;

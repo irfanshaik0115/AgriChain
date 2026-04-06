@@ -136,11 +136,15 @@ function handleLogin(e) {
   if (!valid) return;
 
   setLoading('loginBtn', 'loginSpinner', true);
-  setTimeout(() => {
-    setLoading('loginBtn', 'loginSpinner', false);
-    showToast('✓ Signed in successfully! Redirecting…', 'success');
-    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1400);
-  }, 1600);
+  AgriAPI.login(email, pwd)
+    .then(() => {
+      showToast('Signed in! Redirecting...', 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+    })
+    .catch(err => {
+      setLoading('loginBtn', 'loginSpinner', false);
+      showToast(err.message, 'error');
+    });
 }
 
 // ── REGISTER ──
@@ -168,29 +172,18 @@ function handleRegister(e) {
   if (!valid) return;
 
   setLoading('registerBtn', 'registerSpinner', true);
-  setTimeout(async () => {
-    setLoading('registerBtn', 'registerSpinner', false);
-
-    // If wallet connected, register on-chain via backend
-    if (connectedWallet) {
-      try {
-        await AgriAPI.registerUser({
-          walletAddress: connectedWallet,
-          role: role,
-          name: `${first} ${last}`,
-          contact: email,
-        });
-        showToast(`&#127881; Account created & registered on-chain!`, 'success');
-      } catch (err) {
-        // Backend not running — still proceed with UI registration
-        showToast(`&#127881; Account created! (Chain: ${err.message})`, 'success');
-      }
-    } else {
-      showToast(`&#127881; Account created! Connect a wallet to register on-chain.`, 'success');
-    }
-
-    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1800);
-  }, 1200);
+  AgriAPI.register({
+    firstName: first, lastName: last, email, password: pwd, role,
+    walletAddress: connectedWallet || null,
+  })
+    .then(() => {
+      showToast('Account created! Welcome to AgriChain.', 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+    })
+    .catch(err => {
+      setLoading('registerBtn', 'registerSpinner', false);
+      showToast(err.message, 'error');
+    });
 }
 
 // ── INPUT ERROR CLEAR ON FOCUS ──

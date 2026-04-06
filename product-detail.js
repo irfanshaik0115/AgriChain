@@ -200,61 +200,58 @@ renderTimeline();
 drawQR();
 setupReveal();
 
-// ── LOAD REAL CHAIN HISTORY ──
-// Read product ID from URL param e.g. product-detail.html?id=1
+// ── LOAD REAL DATA FROM API ──
 (async () => {
-  const params = new URLSearchParams(window.location.search);
+  const params    = new URLSearchParams(window.location.search);
   const productId = params.get('id');
   if (!productId || typeof AgriAPI === 'undefined') return;
 
   try {
-    // Load product info
-    const product = await AgriAPI.getProduct(productId);
-    if (product && product.productName) {
+    // Load product
+    const p = await AgriAPI.getProduct(productId);
+    if (p && p.name) {
       document.querySelector('.product-name').innerHTML =
-        product.productName + '<br/><span class="gradient-text">' + product.category + '</span>';
-      document.querySelector('.product-category').textContent = product.category;
-      document.querySelector('.product-id').textContent = 'ID: #' + product.productId;
-      document.querySelector('.price-val').textContent = parseFloat(product.basePrice).toFixed(4) + ' ETH';
-      document.querySelector('.spec-val') && (() => {
-        const specs = document.querySelectorAll('.spec-val');
-        if (specs[0]) specs[0].textContent = product.farmer.slice(0,6) + '…' + product.farmer.slice(-4);
-        if (specs[2]) specs[2].textContent = product.quantity + ' ' + product.unit;
-        if (specs[4]) specs[4].textContent = product.stateName;
-      })();
+        p.name + '<br/><span class="gradient-text">' + (p.category || '') + '</span>';
+      document.querySelector('.product-category').textContent = p.category || '';
+      document.querySelector('.product-id').textContent = 'ID: ' + p.batch;
+      document.querySelector('.price-val').textContent = p.price;
+      document.querySelector('.product-desc').textContent = p.desc;
+
+      // Update product image
+      const imgEl = document.querySelector('.product-img');
+      if (imgEl && p.img) imgEl.style.backgroundImage = `url('${p.img}')`;
+
+      // Update specs
+      const specs = document.querySelectorAll('.spec-val');
+      const specData = [p.origin, '', p.weight, p.createdAt ? new Date(p.createdAt).toLocaleDateString('en-GB',{month:'short',year:'numeric'}) : '', p.certified, p.batch];
+      specs.forEach((el, i) => { if (specData[i]) el.textContent = specData[i]; });
+
+      // Update hash display
+      const hashEl = document.getElementById('hashVal');
+      if (hashEl) hashEl.textContent = p.batch;
     }
 
-    // Load on-chain history and replace timeline
+    // Load history and replace timeline
     const history = await AgriAPI.getProductHistory(productId);
     if (!history.length) return;
 
-    const stateIcons = ['🌱','⚙️','🚢','🚚','📦','🏪'];
-    const stateTypes = ['origin','cert','price','ownership','cert','ownership'];
+    const typeIconMap = { origin: '🌱', cert: '✅', ownership: '🔄', price: '💰' };
 
     const chainEvents = history.map(h => ({
-      type: stateTypes[h.state] || 'ownership',
-      icon: stateIcons[h.state] || '🔄',
-      label: h.stateName,
-      title: `${h.stateName} — ${h.location || 'On-chain'}`,
-      sub: `Transfer from ${h.from.slice(0,6)}…${h.from.slice(-4)} to ${h.to.slice(0,6)}…${h.to.slice(-4)}. Qty: ${h.quantity}.`,
-      time: new Date(h.timestamp).toLocaleString('en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) + ' UTC',
-      details: [
-        { k: 'From',  v: h.from.slice(0,6)  + '…' + h.from.slice(-4)  },
-        { k: 'To',    v: h.to.slice(0,6)    + '…' + h.to.slice(-4)    },
-        { k: 'Price', v: parseFloat(h.price).toFixed(4) + ' ETH'       },
-        { k: 'Qty',   v: h.quantity                                     },
-      ],
+      type:    h.type    || 'ownership',
+      icon:    typeIconMap[h.type] || '🔄',
+      label:   h.label   || h.type,
+      title:   h.title   || '',
+      sub:     h.sub     || '',
+      time:    h.time    || '',
+      details: h.details || [],
+      price:   h.price   || null,
     }));
 
-    // Replace static events with live chain data
     events.length = 0;
     chainEvents.forEach(e => events.push(e));
     renderTimeline();
     setupReveal();
-
-    // Update TX hash in QR card
-    const hashEl = document.getElementById('hashVal');
-    if (hashEl && history[0]) hashEl.textContent = history[0].transactionId;
 
   } catch (err) {
     console.warn('[AgriChain] product-detail API error:', err.message);
