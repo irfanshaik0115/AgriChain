@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgriChain — Product Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="product-detail.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-back">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+      Back
+    </a>
+    <div class="nav-logo">AgriChain</div>
+    <div class="nav-badge">
+      <span class="pulse-dot"></span>
+      Live Tracking
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <span class="theme-icon sun"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+      <span class="theme-icon moon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    </button>
+  </nav>
+
+  <!-- BACKGROUND -->
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- PAGE -->
+  <div class="page">
+
+    <!-- LEFT: PRODUCT CARD -->
+    <div class="product-panel">
+
+      <div class="glass-card product-card reveal">
+        <div class="product-img-wrap">
+          <div class="product-img" id="productImg"></div>
+          <div class="img-overlay"></div>
+          <div class="img-badges">
+            <span class="badge-pill green">🌿 Organic</span>
+            <span class="badge-pill blue">✅ Verified</span>
+          </div>
+        </div>
+
+        <div class="product-body">
+          <div class="product-meta-row">
+            <span class="product-category">Alpine Honey</span>
+            <span class="product-id">ID: AH-2026-001</span>
+          </div>
+          <h1 class="product-name">Raw Swiss<br/><span class="gradient-text">Mountain Honey</span></h1>
+          <p class="product-desc">Harvested at 2,400m in the Swiss Alps. Cold-extracted within 6 hours of collection to preserve natural enzymes, antioxidants, and floral aroma. Every jar is traceable from hive to shelf.</p>
+
+          <div class="product-specs">
+            <div class="spec-item">
+              <div class="spec-label">Origin</div>
+              <div class="spec-val">Swiss Alps, CH</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Altitude</div>
+              <div class="spec-val">2,400m</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Weight</div>
+              <div class="spec-val">500g</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Harvest</div>
+              <div class="spec-val">Aug 2025</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Cert.</div>
+              <div class="spec-val">EU Organic</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Batch</div>
+              <div class="spec-val">AH-001</div>
+            </div>
+          </div>
+
+          <div class="price-row">
+            <div>
+              <div class="price-label">Current Price</div>
+              <div class="price-val">$24.99</div>
+            </div>
+            <div class="price-change up">↑ +8.2% this month</div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-verify" id="verifyBtn">
+              <span class="btn-glow"></span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Verify on Blockchain
+            </button>
+            <button class="btn-outline">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              Share
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR CARD -->
+      <div class="glass-card qr-card reveal" style="animation-delay:.15s">
+        <div class="qr-left">
+          <div class="qr-title">Scan to Verify</div>
+          <p class="qr-sub">Point your camera at the QR code to access the full blockchain record for this product.</p>
+          <div class="qr-hash">
+            <span class="hash-label">TX Hash</span>
+            <span class="hash-val" id="hashVal">0x3f8a…c92d</span>
+          </div>
+        </div>
+        <div class="qr-box" id="qrBox">
+          <canvas id="qrCanvas" width="120" height="120"></canvas>
+          <div class="qr-corner tl"></div>
+          <div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div>
+          <div class="qr-corner br"></div>
+          <div class="qr-scan-line"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: TIMELINE -->
+    <div class="timeline-panel">
+      <div class="timeline-header reveal">
+        <div class="tl-label">Provenance Trail</div>
+        <h2 class="tl-title">Product <span class="gradient-text">Journey</span></h2>
+        <p class="tl-sub">Every ownership transfer and price change, immutably recorded on-chain.</p>
+      </div>
+
+      <div class="timeline" id="timeline"></div>
+    </div>
+
+  </div>
+
+  <!-- VERIFY MODAL -->
+  <div class="modal-overlay" id="verifyModal">
+    <div class="glass-card verify-modal">
+      <div class="verify-icon">
+        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <h3>Blockchain Verified</h3>
+      <p>This product's provenance has been independently verified on the Ethereum mainnet.</p>
+      <div class="verify-detail">
+        <div class="vd-row"><span>Network</span><span>Ethereum Mainnet</span></div>
+        <div class="vd-row"><span>Block</span><span>#19,847,203</span></div>
+        <div class="vd-row"><span>Confirmations</span><span>1,284</span></div>
+        <div class="vd-row"><span>Status</span><span class="v-ok">✓ Confirmed</span></div>
+      </div>
+      <button class="btn-verify" id="closeVerify" style="width:100%;justify-content:center">Close</button>
+    </div>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="api.js"></script>
+  <script src="product-detail.js"></script>
+</body>
+</html>

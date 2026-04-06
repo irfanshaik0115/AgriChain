@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgriChain &mdash; Track Your Product Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">AgriChain</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#journey">Journey</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-bar">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search products..." />
+      </div>
+      <!-- DARK MODE TOGGLE -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-icon sun">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </span>
+        <span class="theme-icon moon">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+      </button>
+      <button class="btn-glass">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-card glass-card">
+      <span class="badge">&#127807; Farm to Table</span>
+      <h1>Track Your<br/><span class="gradient-text">Product Journey</span></h1>
+      <p>From alpine fields to your doorstep &mdash; full transparency, every step of the way. Know where your food comes from.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Explore Now</button>
+        <button class="btn-outline">Watch Demo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Products</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Verified</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Countries</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Built for <span class="gradient-text">Transparency</span></h2>
+    <p class="section-sub">We connect producers and consumers through a seamless traceability platform rooted in trust.</p>
+    <div class="about-grid">
+      <div class="glass-card about-card">
+        <div class="card-icon">&#127956;</div>
+        <h3>Origin Tracking</h3>
+        <p>Every product is tagged at the source &mdash; altitude, soil type, harvest date, and farmer details.</p>
+      </div>
+      <div class="glass-card about-card">
+        <div class="card-icon">&#128279;</div>
+        <h3>Chain of Custody</h3>
+        <p>Immutable records at every handoff point ensure nothing gets lost or tampered with in transit.</p>
+      </div>
+      <div class="glass-card about-card">
+        <div class="card-icon">&#128202;</div>
+        <h3>Live Analytics</h3>
+        <p>Real-time dashboards give producers and buyers full visibility into supply chain performance.</p>
+      </div>
+      <div class="glass-card about-card">
+        <div class="card-icon">&#127758;</div>
+        <h3>Global Reach</h3>
+        <p>Operating across 40+ countries with local compliance built in from day one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <div class="section-label">Featured Products</div>
+    <h2 class="section-title">Traced from the <span class="gradient-text">Source</span></h2>
+    <div class="products-grid">
+
+      <div class="glass-card product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80')"></div>
+        <div class="product-info">
+          <div class="product-tag">Organic</div>
+          <h3>Alpine Honey</h3>
+          <p>Harvested at 2,400m in the Swiss Alps. Raw, unfiltered, and fully traceable.</p>
+          <div class="product-footer">
+            <span class="product-price">$24.99</span>
+            <button class="btn-glass-sm">View Trace</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80')"></div>
+        <div class="product-info">
+          <div class="product-tag">Verified</div>
+          <h3>Heritage Wheat</h3>
+          <p>Ancient grain varieties grown in high-altitude fields with zero pesticides.</p>
+          <div class="product-footer">
+            <span class="product-price">$12.50</span>
+            <button class="btn-glass-sm">View Trace</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600&q=80')"></div>
+        <div class="product-info">
+          <div class="product-tag">Premium</div>
+          <h3>Mountain Saffron</h3>
+          <p>Hand-picked at dawn in Kashmir&#39;s high valleys. Certified and blockchain-logged.</p>
+          <div class="product-footer">
+            <span class="product-price">$89.00</span>
+            <button class="btn-glass-sm">View Trace</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JOURNEY TIMELINE -->
+  <section class="section" id="journey">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">The <span class="gradient-text">Journey</span> Explained</h2>
+    <div class="timeline">
+      <div class="timeline-item glass-card">
+        <div class="timeline-step">01</div>
+        <div>
+          <h3>Harvest &amp; Tag</h3>
+          <p>Farmers log the harvest with GPS coordinates, date, and batch ID at the point of origin.</p>
+        </div>
+      </div>
+      <div class="timeline-connector"></div>
+      <div class="timeline-item glass-card">
+        <div class="timeline-step">02</div>
+        <div>
+          <h3>Process &amp; Certify</h3>
+          <p>Processing facilities scan and certify each batch, adding quality and safety data.</p>
+        </div>
+      </div>
+      <div class="timeline-connector"></div>
+      <div class="timeline-item glass-card">
+        <div class="timeline-step">03</div>
+        <div>
+          <h3>Ship &amp; Monitor</h3>
+          <p>Logistics partners update the chain in real time &mdash; temperature, location, and ETA.</p>
+        </div>
+      </div>
+      <div class="timeline-connector"></div>
+      <div class="timeline-item glass-card">
+        <div class="timeline-step">04</div>
+        <div>
+          <h3>Deliver &amp; Verify</h3>
+          <p>Consumers scan a QR code to see the full journey of their product, end to end.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-section">
+    <div class="glass-card cta-card">
+      <h2>Ready to trace your first product?</h2>
+      <p>Join thousands of producers and buyers building a more transparent supply chain.</p>
+      <button class="btn-primary">Start for Free</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">AgriChain</div>
+    <p>&copy; 2026 AgriChain. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
